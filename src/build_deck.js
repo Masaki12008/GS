@@ -55,7 +55,7 @@ const TOCNAME = [["今日の説明会", "今日共有したいこと"], ["検討
   ["どの選択肢でも、すぐ", "すぐに始められる学び"], ["今後の進め方", "今後の進め方"], ["ご意見の出し方", "ご意見の出し方と扱い方"], ["今日のまとめ", "今日のまとめ"],
   ["皆さんと一緒に", "一緒に考えたいこと"], ["綿内小｜", "学年ごとの見通し（3校）"], ["川田小｜", "学年ごとの見通し（3校）"], ["保科小｜", "学年ごとの見通し（3校）"],
   ["地区ごとの、子ども", "地区別・各校までの道のり"], ["地区・町ごと", "地区・町ごとの人口"], ["用語の説明", "用語の説明と年の対応"]];
-const content = (title, subtitle) => { const s = pres.addSlide({ masterName: "CONTENT" }); TOC.push({ sec: SEC, title, n: pres.slides.length }); if (SEC) T(s, SEC, { x: 0.6, y: 0.2, w: 6, h: 0.3, fontSize: 14, bold: true, color: K.amber }); s.addText(title, { placeholder: "title" }); if (subtitle) sub(s, subtitle); return s; };
+const content = (title, subtitle, titleSize) => { const s = pres.addSlide({ masterName: "CONTENT" }); TOC.push({ sec: SEC, title, n: pres.slides.length }); if (SEC) T(s, SEC, { x: 0.6, y: 0.2, w: 6, h: 0.3, fontSize: 14, bold: true, color: K.amber }); s.addText(titleSize ? [{ text: title, options: { fontSize: titleSize } }] : title, { placeholder: "title" }); if (subtitle) sub(s, subtitle); return s; };
 
 
 const hills = (s) => {
@@ -90,7 +90,7 @@ async function iconCircle(s, x, y, d, name, bg = K.teal, fg = K.white) {
 
 // data
 const Y7 = ["R8", "R9", "R10", "R11", "R12", "R13", "R14"];
-const sch = { 綿内小: [273, 265, 256, 245, 241, 230, 205], 川田小: [157, 142, 135, 130, 118, 101, 83], 保科小: [54, 56, 48, 49, 44, 42, 42] };
+const sch = { 綿内小: [273, 265, 256, 245, 241, 230, 205], 川田小: [157, 142, 135, 130, 112, 96, 83], 保科小: [54, 56, 48, 49, 44, 42, 42] };
 const tot = Y7.map((_, i) => sch.綿内小[i] + sch.川田小[i] + sch.保科小[i]);
 const Y13 = ["R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R18", "R19", "R20"];
 const jh = [284, 287, 266, 264, 248, 237, 225, 219, 206, 201, 180, 161, 129];
@@ -124,9 +124,9 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
     hills(s);
     T(s, "若穂地区 小中学校再編検討｜住民説明会資料（案）", { x: 0.9, y: 0.7, w: 9, h: 0.4, fontSize: 15, color: "CFE0D6" });
     T(s, "これからの若穂の学校を考える", { x: 0.9, y: 1.5, w: 11.5, h: 1.1, fontSize: 50, bold: true, color: K.white });
-    T(s, "結論の前に、子どもたちにどんな学びを残したいか。", { x: 0.9, y: 2.75, w: 11.5, h: 0.7, fontSize: 28, bold: true, color: K.amber });
+    T(s, "結論の前に、子どもたちにどんな学びの環境を残したいか。", { x: 0.9, y: 2.75, w: 11.5, h: 0.7, fontSize: 28, bold: true, color: K.amber });
     T(s, "子どもたちの未来と、地域のこれからを一緒に考えるために", { x: 0.9, y: 3.55, w: 11, h: 0.5, fontSize: 18, color: "CFE0D6" });
-    T(s, "令和8年（2026年）［　］月［　］日　若穂地区小中学校再編検討委員会／長野市教育委員会事務局 学校教育課", { x: 0.9, y: 4.45, w: 11.5, h: 0.4, fontSize: 14, color: "CFE0D6" });
+    T(s, "令和8年（2026年）［　］月［　］日　若穂地区小中学校再編検討委員会", { x: 0.9, y: 4.45, w: 11.5, h: 0.4, fontSize: 14, color: "CFE0D6" });
     s.addNotes("表紙。日付は事務局の確定後に記入。委員会名・事務局名の表記は要確認。");
   }
 
@@ -158,7 +158,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
     box(s, 0.6, 1.6, 12.1, 1.7, K.teal);
     await iconCircle(s, 1.0, 1.9, 1.1, "MdChildCare", K.white, K.teal);
     T(s, "最優先は、子どもたちの学びと育ち", { x: 2.4, y: 1.6, w: 10, h: 1.7, fontSize: 32, bold: true, color: K.white, valign: "middle" });
-    const pts = [["小規模校の良さを残し、\n課題を丁寧に考える", "MdFavorite"], ["通学の安全と、\n地域のつながりを守る", "MdShield"], ["結論を急がず、\n比較できる情報をそろえる", "MdFactCheck"]];
+    const pts = [["現在の学校の良さを残し、\n課題を丁寧に考える", "MdFavorite"], ["通学の安全と、\n地域のつながりを守る", "MdShield"], ["結論を急がず、\n比較できる情報をそろえる", "MdFactCheck"]];
     for (let i = 0; i < 3; i++) {
       const x = 0.6 + i * 4.1;
       box(s, x, 3.6, 3.9, 2.8, K.bg);
@@ -235,8 +235,8 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   // 8 良さと課題
   {
     const s = content("小規模校の良さと、考えておきたい課題");
-    const cols = [["大切にしたい良さ", K.teal, K.tealL, "MdThumbUp", ["一人ひとりへの目配り", "学年間の交流", "地域と学校の近い関係", "安心できる人間関係"]],
-      ["将来の検討課題", K.amber, K.amberL, "MdHelpOutline", ["多様な意見に触れる機会", "集団活動や行事の選択肢", "人間関係の固定化への配慮", "教員配置や教育活動の持続性"]]];
+    const cols = [["大切にしたい良さ", K.teal, K.tealL, "MdThumbUp", ["一人ひとりへの目配り", "地域と学校の近い関係", "一人ひとりの活躍機会の充実"]],
+      ["将来の検討課題", K.amber, K.amberL, "MdHelpOutline", ["多様な意見に触れる機会", "集団活動や行事の選択肢", "教員配置や教育活動の持続性"]]];
     for (let i = 0; i < 2; i++) {
       const [h, c, cl, ic, items] = cols[i], x = 0.6 + i * 6.15;
       box(s, x, 1.55, 5.95, 4.55, cl);
@@ -264,7 +264,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
       T(s, v, { x: x + 0.35, y: 2.5, w: 5.3, h: 0.9, fontSize: 30, bold: true, color: K.navy, valign: "middle" });
       T(s, d, { x: x + 0.35, y: 3.55, w: 5.3, h: 0.95, fontSize: 16, color: K.sub });
     });
-    T(s, "学級の数は、学級の人数の基準によって変わります。各校の学級数の見通しは［事務局に確認中］。", { x: 0.6, y: 5.0, w: 12.1, h: 0.5, fontSize: 16, color: K.sub });
+    T(s, "学級の数は、県の学級編成の基準によって変わります。各校の学級数の見通しは［事務局に確認中］。", { x: 0.6, y: 5.0, w: 12.1, h: 0.5, fontSize: 16, color: K.sub });
     box(s, 0.6, 6.0, 12.1, 0.5, K.bg);
     T(s, "目安を下回ることが、そのまま再編の理由にはなりません。施設の状況や各校の良さなども合わせて比べます。", { x: 0.8, y: 6.0, w: 11.7, h: 0.5, fontSize: 15, bold: true, color: K.navy, valign: "middle" });
     note(s, "出典：長野市「少子化に対応した子どもにとって望ましい教育環境の在り方について（審議のまとめ）」（平成30年＝2018年）", 6.62);
@@ -275,7 +275,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   {
     const s = content("なぜ今、検討するのか");
     const rs = [["児童生徒数の減少は、\n今後も続く見通し", "小学生はR14（2032年度）までに約3割、\n中学生はR20（2038年度）までに\n5割以上減る推計", "MdTrendingDown"],
-      ["施設の更新・改修を\n考える時期と重なる", "4校すべてが2030年度（R12）までに、\n計画上の更新・改修の対象に入る\n（中身と実施状況は市に確認中）", "MdApartment"],
+      ["施設の更新・改修を\n考える時期と重なる", "4校すべてが計画上の更新・改修の対象\n（中身と実施状況は市に確認中）", "MdApartment"],
       ["通学や地域活動への影響を\n調べるには時間が必要", "意見の集約と調査に時間をかけ、\nR9（2027）年度中の方向性を目標に", "MdSchedule"],
       ["今の子どもと将来の子ども、\n両方の視点が必要", "在校生への配慮と、\nこれから入学する子の環境の両立", "MdFamilyRestroom"]];
     for (let i = 0; i < 4; i++) {
@@ -313,18 +313,18 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   // 追加G 市の計画に書かれていること（短縮版では外す。20ページ以内にするため）
   if (!SHORT) {
     const s = content("長野市の計画に書かれていること", "長野市学校施設長寿命化計画（R3＝2021年策定・R5＝2023年改訂）から。若穂について決めたものではありません");
-    const cols = [["建物の使い方", "MdApartment", [["建設から40年後に\n長寿命化改修", "その後40年程度使えるようにする（建て替えより費用を抑える）"], ["改修に適さない建物は建て替え", "改修の前に、建物の強さを\n調べて判断する"]]],
-      ["市全体の学校の費用", "MdPayments", [["年平均の事業費37億円\n（R5〜7＝2023〜25年度）", "労務費や光熱水費の高騰、資材不足等\nにより工事費は年々高騰の傾向。\n今後更なる高騰が見込まれ、工事方法\nや工事対象の見直しが迫られている状況"], ["「施設総量について\n今後20年間で20％縮減」", "学校に限らない、市の公共施設全体の目標（総合管理計画）"]]],
-      ["学校の配置の考え方", "MdGroups", [["「統廃合も見据えて\n適正配置について検討」", "各学校区の人口の動きを\n見極めながら"], ["「地域に学校を残したいという\n地域の思いも受け止め」", "例：小学校の低・中学年は地域で、\n高学年以上は大きな学校で\n学ぶ形の検討"]]]];
-    for (let i = 0; i < 3; i++) {
-      const [h, ic, items] = cols[i], x = 0.6 + i * 4.1;
-      box(s, x, 1.6, 3.9, 4.6, K.bg);
+    const cols = [["建物の使い方", "MdApartment", [["建設から40年後に\n長寿命化改修", "その後40年程度使えるようにする（建て替えより費用を抑える）"], ["改修に適さない建物は建て替え", "改修の前に、建物の強さを調べて判断する"]]],
+      ["市全体の学校の費用", "MdPayments", [["年平均の事業費37億円\n（R5〜7＝2023〜25年度）", "労務費や光熱水費の高騰、資材不足等により工事費は年々高騰の傾向。今後更なる高騰が見込まれ、工事方法や工事対象の見直しが迫られている状況"], ["「施設総量について\n今後20年間で20％縮減」", "学校に限らない、市の公共施設全体の目標（総合管理計画）"]]]];
+    // 2026-11-28 ユーザーの修正で「学校の配置の考え方」の列を外し、2列にした
+    for (let i = 0; i < 2; i++) {
+      const [h, ic, items] = cols[i], x = 0.6 + i * 6.15;
+      box(s, x, 1.6, 5.95, 4.6, K.bg);
       await iconCircle(s, x + 0.3, 1.8, 0.7, ic);
-      T(s, h, { x: x + 1.15, y: 1.8, w: 2.65, h: 0.7, fontSize: 20, bold: true, color: K.navy, valign: "middle" });
+      T(s, h, { x: x + 1.15, y: 1.8, w: 4.6, h: 0.7, fontSize: 20, bold: true, color: K.navy, valign: "middle" });
       items.forEach(([a, b], j) => {
-        const long = i === 1 && j === 0, y = 2.75 + j * (i === 1 ? 1.95 : 1.7);
-        T(s, a, { x: x + 0.3, y, w: 3.45, h: 0.75, fontSize: long ? 16 : 17, bold: true, color: K.teal });
-        T(s, b, { x: x + 0.3, y: y + 0.8, w: 3.45, h: long ? 1.1 : 0.8, fontSize: long ? 13 : 15, color: K.ink });
+        const long = i === 1 && j === 0, y = 2.75 + j * 1.95;
+        T(s, a, { x: x + 0.3, y, w: 5.4, h: 0.75, fontSize: 18, bold: true, color: K.teal });
+        T(s, b, { x: x + 0.3, y: y + 0.8, w: 5.4, h: long ? 1.1 : 0.85, fontSize: 16, color: K.ink });
       });
     }
     T(s, "市の方針も一つの前提として知ったうえで、若穂の子どもにとって何がよいかを、地域で考えます。", { x: 0.6, y: 6.3, w: 12.1, h: 0.35, fontSize: 16, bold: true, color: K.sub, align: "center" });
@@ -350,33 +350,29 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   {
     const s = content("考えられる選択肢を公平に比較する");
     const o = [["A", "現状維持", "3小学校・中学校を\n今の形で維持", "小規模化への対応\n（複式学級の\n可能性など）"], ["B", "一部統合", "2校の統合など。\n組み合わせと\n統合先を比較", "地域間の公平性・\n通学"], ["C", "小学校3校統合", "小学校を\n1校に集約", "校地・規模・通学"],
-      ["D", "義務教育学校", "小中9年間を\n一つの学校で。\n校長は1人", "教育課程・教員配置・\n施設・通学"], ["E", "小中一貫型の\n小学校・中学校", "小学校と中学校は\n別々のまま、\n9年間を通した\n教育課程にする", "教員の連携・行事・\n施設"]];
+      ["D", "小中一貫校\n（小中一貫型の\n小学校・中学校）", "小学校と中学校は\n別々のまま、\n9年間を通した\n教育課程にする", "教員の連携・行事・\n施設"], ["E", "義務教育学校", "小中9年間を\n一つの学校で。\n校長は1人", "教育課程・教員配置・\n施設・通学"]];
     const W = 2.3, G = 0.15;
-    [["学校の配置", 0, 3], ["学校の制度（区分）", 3, 2]].forEach(([h, k, n]) => {
-      const x = 0.6 + k * (W + G), w = n * W + (n - 1) * G;
-      T(s, h, { x, y: 1.45, w, h: 0.35, fontSize: 16, bold: true, color: K.teal, align: "center" });
-      s.addShape(pres.shapes.LINE, { x, y: 1.83, w, h: 0, line: { color: K.teal, width: 2 } });
-    });
+    // 2026-11-28 ユーザーの修正で「学校の配置」「学校の制度（区分）」の見出しを外した
     o.forEach(([L, h, d, p], i) => {
       const x = 0.6 + i * (W + G);
       box(s, x, 1.95, W, 4.3, K.bg);
       s.addShape(pres.shapes.OVAL, { x: x + 0.2, y: 2.15, w: 0.7, h: 0.7, fill: { color: K.navy }, line: { type: "none" } });
       T(s, L, { x: x + 0.2, y: 2.15, w: 0.7, h: 0.7, fontSize: 24, bold: true, color: K.white, align: "center", valign: "middle" });
-      T(s, h, { x: x + 0.2, y: 2.95, w: W - 0.35, h: 0.75, fontSize: 19, bold: true, color: K.navy, valign: "middle" });
-      T(s, d, { x: x + 0.2, y: 3.75, w: W - 0.35, h: 1.3, fontSize: 16 });
+      T(s, h, { x: x + 0.2, y: 2.92, w: W - 0.3, h: 0.95, fontSize: h.includes("\n（") ? 16 : 19, bold: true, color: K.navy, valign: "middle" });
+      T(s, d, { x: x + 0.2, y: 3.92, w: W - 0.35, h: 1.15, fontSize: 16 });
       s.addShape(pres.shapes.LINE, { x: x + 0.2, y: 5.1, w: W - 0.4, h: 0, line: { color: K.line, width: 1 } });
       T(s, "主な論点", { x: x + 0.2, y: 5.18, w: W - 0.35, h: 0.3, fontSize: 12, color: K.teal, bold: true });
       T(s, p, { x: x + 0.2, y: 5.48, w: W - 0.35, h: 0.7, fontSize: 14, color: K.sub });
     });
-    note(s, "配置（A〜C）と制度（D・E）は別の軸で、組み合わせられます（例：A＋E＝3校と若穂中はそのままで、9年間の教育課程をそろえる）。\nD（義務教育学校）とE（小中一貫型の小学校・中学校）は、法律上の区分が違う別の制度です。", 6.38);
+    note(s, "D（小中一貫校）とE（義務教育学校）は、法律上の区分が違う学校の制度です。", 6.38);
   }
 
   // 13 同じ物差し matrix（短縮版では外す。20ページ以内にするため）
   if (!SHORT) {
     const s = content("選択肢は同じ物差しで比較する", "評価欄は、R9（2027）年度の意見の集約・事例の調査・課題の抽出をもとに記入します");
     const H = t => ({ text: t, options: { bold: true, color: K.white, fill: { color: K.navy }, align: "center", fontSize: 15 } });
-    const crit = [["教育", "学習環境・交流・教員体制・\n特別支援"], ["通学", "距離・時間・交通安全・放課後"], ["施設", "安全性・整備費・維持管理費"], ["地域", "防災・行事・跡地利用・\n児童センター"], ["実現性", "準備期間・財源・合意形成"]];
-    const rows = [[{ text: "視点", options: { bold: true, color: K.white, fill: { color: K.navy } } }, H("比べる内容"), H("A\n現状維持"), H("B\n一部統合"), H("C\n3校統合"), H("D\n義務教育学校"), H("E\n小中一貫型")]];
+    const crit = [["教育", "学習環境・交流・教員体制・\n特別支援"], ["通学", "距離・時間・交通安全・放課後"], ["施設", "機能性・改修費・維持管理費"], ["地域", "防災・行事・跡地利用・\n児童センター"], ["実現性", "準備期間・財源・合意形成"]];
+    const rows = [[{ text: "視点", options: { bold: true, color: K.white, fill: { color: K.navy } } }, H("比べる内容"), H("A\n現状維持"), H("B\n一部統合"), H("C\n3校統合"), H("D\n小中一貫校"), H("E\n義務教育学校")]];
     crit.forEach(([a, b], i) => rows.push([{ text: a, options: { bold: true, color: K.teal, fontSize: 18 } }, { text: b, options: {} }, ...[0, 1, 2, 3, 4].map(() => ({ text: "", options: { fill: { color: i % 2 ? K.white : K.bg } } }))]));
     s.addTable(rows, { x: 0.6, y: 1.7, w: 12.1, colW: [1.25, 3.2, 1.53, 1.53, 1.53, 1.53, 1.53], rowH: 0.78, fontSize: 16, fontFace: FONT, color: K.ink, valign: "middle", border: { type: "solid", pt: 1, color: K.line } });
     note(s, "評価の付け方（案）：事務局の調査結果をもとに、委員会が視点ごとに「良い・課題あり・調査中」で記入し、地区ごとの説明会などで確認します。", 6.6);
@@ -384,15 +380,16 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
 
   // 14 義務教育学校と小中一貫型の小学校・中学校（別の区分として比べる）
   {
-    const s = content("義務教育学校と小中一貫型の小学校・中学校の違い", "どちらも9年間を見通して教えますが、法律上の学校の区分が違う、別の制度です");
-    const Hd = (t, c) => ({ text: t, options: { bold: true, color: K.white, fill: { color: c }, align: "center" } });
-    const R = [["学校の区分", "小学校・中学校とは別の種類の学校", "小学校と中学校（それぞれ今の区分のまま）"],
-      ["学校の数", "1校", "2校（小学校と中学校）"],
-      ["校長・教職員", "校長1人、教職員の組織も1つ", "学校ごとに校長と教職員の組織"],
-      ["学年", "1〜9年生（前期6年・後期3年）", "小学1〜6年生・中学1〜3年生"],
-      ["教育課程", "9年間で1つ", "2校で9年間の教育課程をそろえる"],
-      ["教員の免許", "原則、小学校と中学校の両方", "それぞれの学校の免許"]];
-    const rows = [[Hd("", K.navy), Hd("D 義務教育学校", K.navy), Hd("E 小中一貫型の小学校・中学校", K.teal)]];
+    const s = content("義務教育学校と小中一貫校（小中一貫型の小学校・中学校）の違い", "どちらも9年間を見通して教えますが、法律上の学校の区分が違う、別の制度です", 25);
+    const Hd = (t, c) => ({ text: t, options: { bold: true, color: K.white, fill: { color: c }, align: "center", fontSize: 15 } });
+    // 2026-11-28 ユーザーの修正で D＝小中一貫校、E＝義務教育学校 の順に入れ替えた
+    const R = [["学校の区分", "小学校と中学校（それぞれ今の区分のまま）", "小学校・中学校とは別の種類の学校"],
+      ["学校の数", "2校（小学校と中学校）", "1校"],
+      ["校長・教職員", "学校ごとに校長と教職員の組織", "校長1人、教職員の組織も1つ"],
+      ["学年", "小学1〜6年生・中学1〜3年生", "1〜9年生（前期6年・後期3年）"],
+      ["教育課程", "2校で9年間の教育課程をそろえる", "9年間で1つ"],
+      ["教員の免許", "それぞれの学校の免許", "原則、小学校と中学校の両方"]];
+    const rows = [[Hd("", K.navy), Hd("D 小中一貫校（小中一貫型の小学校・中学校）", K.navy), Hd("E 義務教育学校", K.teal)]];
     R.forEach(([a, b, c], i) => rows.push([{ text: a, options: { bold: true, color: K.navy } }, { text: b, options: { fill: { color: i % 2 ? K.white : K.bg } } }, { text: c, options: { fill: { color: i % 2 ? K.white : K.bg } } }]));
     s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.1, 5.0, 5.0], rowH: 0.5, fontSize: 16, fontFace: FONT, color: K.ink, valign: "middle", border: { type: "solid", pt: 1, color: K.line } });
     const cols = [["どちらにも期待される点", K.teal, K.tealL, "学びのつながり・中学校に進むときの不安を減らす・異学年の交流・小中の教員の連携"], ["どちらでも慎重に考える点", K.amber, K.amberL, "人間関係の固定化・年齢差の大きい子どもの生活・\n通学と施設"]];
@@ -544,7 +541,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   // 追加D どの案でもすぐ始められる学び
   {
     const s = content("どの選択肢でも、すぐに始められる学びの例", "結論を待たずに、3校と中学校で試せること");
-    const ex = [["3校合同の授業・行事", "合同の体育・音楽、合同の遠足や\n宿泊学習など、大きな集団での活動", "MdGroups"], ["保育園から中学校までの連携", "保育園・幼稚園児の学校体験、\n中学校の先生による出前授業、\n小6の中学校体験", "MdSchool"],
+    const ex = [["3校合同の授業・行事", "合同の体育、交流会や児童会サミット\nなど、大きな集団での活動", "MdGroups"], ["保育園から中学校までの連携", "保育園・幼稚園児の学校体験、\n中学校の先生による出前授業、\n小6の中学校体験", "MdSchool"],
       ["オンラインの交流授業", "オンラインで3校の教室をつなぎ、\n一緒に話し合う授業", "MdComputer"], ["地域と一緒の学び", "地域の方を先生に迎える授業、\n地区の行事への参加", "MdHandshake"]];
     for (let i = 0; i < 4; i++) {
       const [h, d, ic] = ex[i], x = 0.6 + (i % 2) * 6.15, y = 1.7 + Math.floor(i / 2) * 2.25;
@@ -692,7 +689,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   // 参考4〜5 用語集
   const terms = [["推計", "今の子どもの数などをもとにした\n将来の見込み。転入・転出で\n変わります。"], ["再編", "学校の配置や仕組みを見直すこと。\n今の形を続けることも含みます。"],
     ["統合", "複数の学校を一つにまとめること。"], ["通学区域（学区）", "住んでいる場所ごとに決められた、\n通う学校の範囲。"],
-    ["複式学級", "子どもが少ないときに、\n2つの学年を1つの学級に\nまとめたもの。"], ["小中一貫型の\n小学校・中学校", "小学校・中学校は別の学校のまま、\n9年間の教育課程をそろえる形。"],
+    ["複式学級", "子どもが少ないときに、\n2つの学年を1つの学級に\nまとめたもの。"], ["小中一貫校", "小中一貫型の小学校・中学校。\n別々の学校のまま、9年間の\n教育課程をそろえる形。"],
     ["義務教育学校", "小学校・中学校とは\n別の区分の学校。\n9年間を一つの学校で教える。"], ["中1ギャップ", "中学校に進んだときの環境の\n変化になじめず、\nつまずきやすくなること。"],
     ["特別支援学級", "障がいのある子どものために、\n小中学校の中に置かれる\n少人数の学級。"], ["通級", "ふだんの学級に在籍しながら、\n一部の時間だけ別の教室で\n支援を受ける仕組み。"],
     ["指定緊急避難場所", "災害が迫ったときに、命を\n守るために逃げる場所。\n災害の種類ごとに指定されます。"], ["指定避難所", "災害で家に戻れない人が、\nしばらく過ごすために\n市が指定した施設。"],
