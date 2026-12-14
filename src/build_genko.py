@@ -1,11 +1,13 @@
-"""読み上げ原稿（docs/読み上げ原稿_配布用短縮版.md）を、印刷用の Word と PDF にする。
-使い方：python3 src/build_genko.py  （pandoc・python-docx・LibreOffice が必要）"""
-import subprocess, docx
+"""読み上げ原稿・台本（docs/*.md）を、印刷用の Word と PDF にする。
+使い方：python3 src/build_genko.py [元のmd] [出力のdocx]
+  引数なしなら docs/読み上げ原稿_配布用短縮版.md → output/読み上げ原稿_配布用短縮版.docx
+  （pandoc・python-docx・LibreOffice が必要）"""
+import subprocess, sys, docx
 from docx.shared import Pt, Cm, RGBColor
 from docx.oxml.ns import qn
 
-SRC = "docs/読み上げ原稿_配布用短縮版.md"
-OUT = "output/読み上げ原稿_配布用短縮版.docx"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "docs/読み上げ原稿_配布用短縮版.md"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "output/読み上げ原稿_配布用短縮版.docx"
 F = "BIZ UDPゴシック"
 
 subprocess.run(["pandoc", SRC, "-o", OUT], check=True)
