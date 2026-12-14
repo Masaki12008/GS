@@ -33,6 +33,7 @@
 | `src/build_survey.js` | アンケート案（A4たて3枚：大人用2枚＝両面1枚、小中学生用1枚）。`npm run build:survey` → `output/アンケート案.pptx`（PDFも）。大人用だけの版は `npm run build:survey:adult` → `output/アンケート案_大人用.pptx`。✓を付ける問いが中心（属性・分かりやすさ・5つの視点から3つまで・気になること・詳しく知りたい選択肢・知りたい情報・意見の伝え方・自由記述）。選択肢A〜Eの賛否や順位は聞かない（2026-11-19） |
 | `docs/読み上げ原稿_配布用短縮版.md` | 配布用短縮版（20ページ）の読み上げ原稿（約25分、約6,200字。ページごとの目安時間・質問への答え方のメモつき）。`python3 src/build_genko.py` で印刷用の `output/読み上げ原稿_配布用短縮版.docx`・`.pdf`（A4・14pt）にする。短縮版のページを変えたら原稿も合わせる（2026-11-19） |
 | `docs/委員会_資料紹介台本.md` | 検討委員会で資料を紹介するときの台本（約15分、約3,400字。資料の全体像・方針・中身の流れ・前回からの修正・委員会で決めてほしいこと）。`python3 src/build_genko.py docs/委員会_資料紹介台本.md output/委員会_資料紹介台本.docx` で Word・PDF にする（2026-12-14） |
+| `src/narration/narrate.py`・`docs/音声説明_原稿.md` | 配布用短縮版の各ページに機械の声（Open JTalk＋HTS Voice "Mei"、CC BY 3.0。クレジットの表示が必要）の読み上げを付けた動画を作る。`pip install pyopenjtalk`、Mei の声は MMDAgent_Example-1.8（sourceforge）から取り、`MEI_VOICE=…/mei_normal.htsvoice python3 src/narration/narrate.py 1 3` → `output/音声説明_配布用短縮版_p1-3.mp4`。読み間違える言葉（川田＝かわだ、小中一貫＝しょうちゅういっかん）は READ で直す。2026-12-14 に1〜3ページの試作 |
 | `src/old_build_13slides.js` | 初期の13枚版の生成スクリプト（参考用） |
 | `data/推計データ.csv` | 児童・生徒数の推計（R8.5.1現在、市教委）。学校別・学年別、R8〜R14（中学はR20まで） |
 | `data/出生数_全国.csv` | 全国の出生数 1976〜2025年（厚生労働省 人口動態統計 確定数、日本における日本人。R7確定数 第2表で照合、2026-11-04） |
