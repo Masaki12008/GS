@@ -289,7 +289,7 @@ const src = (s, text) => T(s, text, { x: 0.6, y: text.includes("\n") ? 6.4 : 6.5
       T(s, t, { x: 1.8, y, w: 10.7, h: 0.75, fontSize: 24, color: K.ink, valign: "middle" });
     });
     box(s, 0.6, 5.3, 12.1, 1.1, K.tealL);
-    T(s, "締切：令和8年（2026年）［　］月［　］日\n提出先：会場の回収箱、または［　　　　］　問い合わせ：長野市教育委員会事務局 学校教育課", { x: 0.9, y: 5.3, w: 11.6, h: 1.1, fontSize: 20, bold: true, color: K.navy, valign: "middle" });
+    T(s, "締切：令和8年（2026年）［　］月［　］日\n提出先：会場の回収箱、または［　　　　］　問い合わせ：若穂地区住民自治協議会（電話 282-4621）", { x: 0.9, y: 5.3, w: 11.6, h: 1.1, fontSize: 20, bold: true, color: K.navy, valign: "middle" });
   }
 
   await pres.writeFile({ fileName: OUT });

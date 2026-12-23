@@ -1,5 +1,5 @@
 """配布用短縮版のページ画像に、機械の声の読み上げを付けて動画（MP4）にする。
-使い方：python3 src/narration/narrate.py [最初のページ] [最後のページ]
+使い方：python3 src/narration/narrate.py [最初のページ] [最後のページ]（全ページは 1 21）
   入力：output/若穂地区_住民説明会資料_配布用短縮版.pdf、docs/音声説明_原稿.md（「## Nページ」ごとの文）
   出力：output/音声説明_配布用短縮版.mp4（ページを絞ったときは _p1-3 のように付く）
 必要なもの：pip install pyopenjtalk、ffmpeg、pdftoppm、HTS Voice "Mei"（環境変数 MEI_VOICE に mei_normal.htsvoice のパス）
@@ -42,13 +42,13 @@ def speak(eng, lines):
 
 def main():
     first = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    last = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+    last = int(sys.argv[2]) if len(sys.argv) > 2 else 21
     if not VOICE or not os.path.exists(VOICE):
         sys.exit("MEI_VOICE に mei_normal.htsvoice のパスを入れてください")
     eng = pyopenjtalk.HTSEngine(VOICE.encode())
     eng.set_speed(SPEED)
     text = pages(SCRIPT)
-    suffix = "" if (first, last) == (1, 20) else f"_p{first}-{last}"
+    suffix = "" if (first, last) == (1, 21) else f"_p{first}-{last}"
     out = os.path.join(ROOT, f"output/音声説明_配布用短縮版{suffix}.mp4")
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["pdftoppm", "-png", "-r", "144", "-f", str(first), "-l", str(last), PDF, f"{d}/pg"], check=True)

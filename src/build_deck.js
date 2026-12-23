@@ -54,7 +54,7 @@ const TOCNAME = [["今日の説明会", "今日共有したいこと"], ["検討
   ["若穂の地区と", "地区と子どもが住む場所"], ["家から学校まで", "家から学校までの道のり"], ["小中学校は、すべて", "避難所の指定"], ["どの選択肢でも、生活", "生活への影響"],
   ["どの選択肢でも、すぐ", "すぐに始められる学び"], ["今後の進め方", "今後の進め方"], ["ご意見の出し方", "ご意見の出し方と扱い方"], ["今日のまとめ", "今日のまとめ"],
   ["皆さんと一緒に", "一緒に考えたいこと"], ["綿内小｜", "学年ごとの見通し（3校）"], ["川田小｜", "学年ごとの見通し（3校）"], ["保科小｜", "学年ごとの見通し（3校）"],
-  ["地区ごとの、子ども", "地区別・各校までの道のり"], ["地区・町ごと", "地区・町ごとの人口"], ["用語の説明", "用語の説明と年の対応"]];
+  ["地区ごとの、子ども", "各学校までの道のり"], ["地区・町ごと", "地区・町ごとの人口"], ["用語の説明", "用語の説明と年の対応"]];
 const content = (title, subtitle, titleSize) => { const s = pres.addSlide({ masterName: "CONTENT" }); TOC.push({ sec: SEC, title, n: pres.slides.length }); if (SEC) T(s, SEC, { x: 0.6, y: 0.2, w: 6, h: 0.3, fontSize: 14, bold: true, color: K.amber }); s.addText(titleSize ? [{ text: title, options: { fontSize: titleSize } }] : title, { placeholder: "title" }); if (subtitle) sub(s, subtitle); return s; };
 
 
@@ -289,7 +289,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
 
   // 10 施設 timeline
   {
-    const s = content("施設の状況も、判断材料のひとつ", "建築年度と、計画上で更新・改修の対象に入る時期（長寿命化計画＝建物を計画的に改修して長く使うための市の計画）");
+    const s = content("施設の状況も、判断材料のひとつ", "建築年度と改修の対象に入る時期");
     const x0 = 2.6, x1 = 12.4, yr0 = 1970, yr1 = 2035, X = y => x0 + (y - yr0) / (yr1 - yr0) * (x1 - x0);
     [1970, 1980, 1990, 2000, 2010, 2020, 2030].forEach(yr => {
       s.addShape(pres.shapes.LINE, { x: X(yr), y: 1.85, w: 0, h: 4.1, line: { color: "E7ECEE", width: 1 } });
@@ -306,7 +306,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
       T(s, `${b0}〜${b1}年度（${WA(b0)}〜${WA(b1)}年度）に建てた${cnt}棟`, { x: X(b0) + 0.1, y: y + 0.1, w: 7.0, h: 0.3, fontSize: 13, bold: true, color: K.white, valign: "middle" });
       s.addShape(pres.shapes.DIAMOND, { x: X(p) - 0.14, y: y + 0.11, w: 0.28, h: 0.28, fill: { color: K.amber }, line: { color: K.white, width: 1 } });
     });
-    note(s, "◆計画期間（R3〜R12＝2021〜2030年度）中に対象に入る時期の目安で、工事の予定ではありません（市の資料、R2＝2020年4月時点）。\n各校1つの棟で計算。「更新」が建て替えか改修かは［市に確認中］。\n4校とも全棟が長寿命化に適する判定。R8（2026）年度、綿内小・川田小の北校舎と保科小の南校舎のトイレ改修を実施。", 6.1);
+    note(s, "◆計画期間（R3〜R12＝2021〜2030年度）中に対象に入る時期の目安で、工事の予定ではありません（市の資料、R2＝2020年4月時点）。\n各校1つの棟で計算。R8（2026）年度、綿内小・川田小の北校舎と保科小の南校舎のトイレ改修を実施。", 6.1);
     s.addNotes("年度は、計画の期間中に対象に入る目安を機械的に書いたもので、工事の予定ではない。旧耐震か新耐震かで、市内のどの学校も同じ書き方になっている（学校ごとに判断したものではない）。保科小は2010年度の棟（体育館の年度と同じ）で計算されているが、校舎は1977〜1999年度。どの棟で計算したかは市に確認中。出典：長野市学校施設長寿命化計画（令和3年（2021年）2月策定・令和5年（2023年）6月改訂）本文の施設一覧と添付資料。");
   }
 
@@ -504,6 +504,20 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
     s.addNotes("中学生も含む0〜14歳の住む場所で重みを付けている。徒歩の道のりは、学校間の値ではGoogleマップと2〜6%の差。ほかの学校までの道のりは参考資料の表にある（どの選択肢でも同じ物差しで比べるため）。子どもの歩く速さ・朝の時間帯の所要時間は、事務局に依頼中。");
   }
 
+  // 地区ごとの、子どもから各学校までの道のり（参考）。2026-12-23 市教委の修正で本編（地区の地図・道のりの推計の後）に移し、短縮版にも入れた
+  {
+    const s = content("地区ごとの、子どもから各学校までの道のり（参考）", "統合先を想定した表ではありません。どの地区からも、すべての学校までを同じ方法で計算した参考の数です");
+    const hd = t => ({ text: t, options: { bold: true, color: K.white, fill: { color: K.navy }, align: "center", fontSize: 15 } });
+    const dests = ["綿内小", "川田小", "保科小", "若穂中"];
+    const rows = [[hd("住んでいる地区"), ...dests.map(d => hd(`${d}まで`))]];
+    [["綿内地区", "綿内", "綿内小"], ["川田地区", "川田", "川田小"], ["保科地区", "保科", "保科小"]].forEach(([lab, h, own], i) => rows.push([
+      { text: `${lab}\n（0〜14歳 ${TG[h + ">" + own].kids}人）`, options: { bold: true, color: K.navy, fontSize: 15 } },
+      ...dests.map(d => { const lim = d === "若穂中" ? 5 : 4; return { text: `平均 ${km(TG[h + ">" + d].avg_m)}km\n${d === "若穂中" ? "6" : "4"}km未満 ${share(h + ">" + d, lim)}%`, options: { align: "center", fontSize: 16, bold: d === own, fill: { color: d === own ? K.tealL : (i % 2 ? K.white : K.bg) } } }; })]));
+    s.addTable(rows, { x: 0.6, y: 1.65, w: 12.1, colW: [3.3, 2.2, 2.2, 2.2, 2.2], rowH: [0.55, 0.95, 0.95, 0.95], fontSize: 16, fontFace: FONT, color: K.ink, valign: "middle", border: { type: "solid", pt: 1, color: K.line } });
+    T(s, "色の付いた欄は、今その地区の子どもが通う学校です。「4km未満」「6km未満」は、国の手引の目安（小学校おおむね4km・中学校おおむね6km）による区切りです。", { x: 0.6, y: 5.25, w: 12.1, h: 0.6, fontSize: 16, color: K.ink });
+    note(s, "250m四方の中心から各学校までの徒歩の道のり（OpenStreetMapによる経路計算、令和8年（2026年）11月）。0〜14歳は国勢調査（令和2年＝2020年）。地区は国勢調査の小地域（大字）による。各家庭からの正確な距離ではありません。", 6.4);
+  }
+
   // 追加B 避難所（市の一覧 令和7年（2025年）7月17日時点）
   {
     const s = content("小中学校は、すべて地域の避難所", "若穂地区の指定避難所は、この4校だけです（市の一覧）");
@@ -592,7 +606,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
   {
     const s = content("ご意見の出し方と、寄せられた意見の扱い方");
     const cols = [["出し方", "MdEditNote", [["アンケート用紙", "本日配布。会場の回収箱、\nまたは［提出先］へ"], ["インターネット", "［URL・QRコード］から\n回答できます"], ["地区での懇談会", "［日程・会場］"]]],
-      ["締切・問い合わせ先", "MdPhone", [["締切", "令和8年（2026年）［　］月［　］日"], ["提出先", "［　　　　　　　］"], ["問い合わせ", "長野市教育委員会事務局\n学校教育課\n電話［　　　］"]]],
+      ["締切・問い合わせ先", "MdPhone", [["締切", "令和8年（2026年）［　］月［　］日"], ["提出先", "［　　　　　　　］"], ["問い合わせ", "若穂地区住民自治協議会\n電話 282-4621"]]],
       ["意見の扱い方（案）", "MdLock", [["すべて読みます", "検討委員会の委員が、\n意見をすべて読みます"], ["地区ごとに公表します", "地区ごとに集計し、委員会の考え方と\nあわせて［時期・方法］に公表します"], ["個人は特定しません", "お名前などの個人情報は\n公表しません"]]]];
     for (let i = 0; i < 3; i++) {
       const [h, ic, items] = cols[i], x = 0.6 + i * 4.1;
@@ -654,21 +668,7 @@ const share = (key, upto) => { const d = TG[key]; return Math.round(DBINS.slice(
     });
     s.addTable(rows, { x: 0.6, y: 1.6, w: 12.1, colW: [1.6, ...Y7.map(() => 1.5)], rowH: [0.7, ...Array(7).fill(0.56)], fontSize: 18, fontFace: FONT, color: K.ink, valign: "middle", border: { type: "solid", pt: 1, color: K.line } });
     note(s, "出典：提供資料「児童数推計」（令和8年（2026年）5月1日現在、長野市教育委員会）。将来推計は変動します。", 6.65);
-    if (n === "川田小") s.addNotes("R11の4年「25」は写真からの読み取り値で、斜めに続く数値（R10の3年22人）と合わない。原本と照合すること。");
-  }
-
-  // 参考 地区ごとの子どもから各学校までの道のり（短縮版では外す。20ページ以内にするため）
-  if (!SHORT) {
-    const s = content("地区ごとの、子どもから各学校までの道のり（参考）", "統合先を想定した表ではありません。どの地区からも、すべての学校までを同じ方法で計算した参考の数です");
-    const hd = t => ({ text: t, options: { bold: true, color: K.white, fill: { color: K.navy }, align: "center", fontSize: 15 } });
-    const dests = ["綿内小", "川田小", "保科小", "若穂中"];
-    const rows = [[hd("住んでいる地区"), ...dests.map(d => hd(`${d}まで`))]];
-    [["綿内地区", "綿内", "綿内小"], ["川田地区", "川田", "川田小"], ["保科地区", "保科", "保科小"]].forEach(([lab, h, own], i) => rows.push([
-      { text: `${lab}\n（0〜14歳 ${TG[h + ">" + own].kids}人）`, options: { bold: true, color: K.navy, fontSize: 15 } },
-      ...dests.map(d => { const lim = d === "若穂中" ? 5 : 4; return { text: `平均 ${km(TG[h + ">" + d].avg_m)}km\n${d === "若穂中" ? "6" : "4"}km未満 ${share(h + ">" + d, lim)}%`, options: { align: "center", fontSize: 16, bold: d === own, fill: { color: d === own ? K.tealL : (i % 2 ? K.white : K.bg) } } }; })]));
-    s.addTable(rows, { x: 0.6, y: 1.65, w: 12.1, colW: [3.3, 2.2, 2.2, 2.2, 2.2], rowH: [0.55, 0.95, 0.95, 0.95], fontSize: 16, fontFace: FONT, color: K.ink, valign: "middle", border: { type: "solid", pt: 1, color: K.line } });
-    T(s, "色の付いた欄は、今その地区の子どもが通う学校です。「4km未満」「6km未満」は、国の手引の目安（小学校おおむね4km・中学校おおむね6km）による区切りです。", { x: 0.6, y: 5.25, w: 12.1, h: 0.6, fontSize: 16, color: K.ink });
-    note(s, "250m四方の中心から各学校までの徒歩の道のり（OpenStreetMapによる経路計算、令和8年（2026年）11月）。0〜14歳は国勢調査（令和2年＝2020年）。地区は国勢調査の小地域（大字）による。各家庭からの正確な距離ではありません。", 6.4);
+    if (n === "川田小") s.addNotes("R11〜R13の4〜6年は、学年の進み方に合わせて直した数（2026-11-28）。市の推計表ではR12合計118人・R13合計101人。");
   }
 
   // 参考 町ごとの人口（短縮版では外す。20ページ以内にするため）
